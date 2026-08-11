@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akıllı Güvenlik Sistemi - Kullanım Kılavuzu</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: #f9fafb;
+            color: #1f2937;
+            line-height: 1.6;
+            padding: 30px 20px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 35px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: #111827;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            color: #1e3a8a;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            color: #1f2937;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .step-block {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8fafc;
+            border-left: 3px solid #3b82f6;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        code {
+            font-family: Consolas, Monaco, monospace;
+            background-color: #f3f4f6;
+            color: #b91c1c;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: #f3f4f6;
+            color: #374151;
+            font-weight: 600;
+        }
+
+        .alert {
+            background-color: #fef3c7;
+            border-left: 4px solid #d97706;
+            color: #92400e;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+
+        .danger {
+            background-color: #fee2e2;
+            border-left: 4px solid #dc2626;
+            color: #991b1b;
+        }
+
+        footer {
+            margin-top: 40px;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 Akıllı Güvenlik Sistemi Detaylı Kullanım Kılavuzu</h1>
+        <p>Bu kılavuz, uygulamanızı ilk kez kurarken ve günlük kullanırken yapmanız gereken işlemleri adım adım ve detaylı bir şekilde açıklamaktadır. Tasarım olabildiğince sade ve okunabilir tutulmuştur.</p>
+
+        <h2>1. Uygulamanın Genel Amacı ve Görevi</h2>
+        <p>Bu yazılım, bilgisayarınıza takılı kameradan (veya entegre web kamerasından) gelen canlı video akışını izler. Ortamda bir <strong>insan</strong> algıladığında, kameradan çektiği anlık görüntünün üzerine algıladığı bölgeyi işaretleyerek <strong>Telegram</strong> üzerinden telefonunuza fotoğraflı alarm mesajı gönderir.</p>
+
+        <h2>2. Adım Adım Kurulum ve Çalıştırma Rehberi</h2>
+        <p>Sistemi çalışır hale getirmek için lütfen aşağıdaki 5 ana adımı sırasıyla ve eksiksiz şekilde uygulayınız:</p>
+
+        <div class="step-block">
+            <div class="step-title">Adım 1: Telegram Botu Oluşturma (Token Alma)</div>
+            <p>Bildirimleri gönderecek aracı botu oluşturmamız gerekir. Bu işlem tamamen ücretsizdir:</p>
+            <ol>
+                <li>Telefonunuzda veya bilgisayarınızda <strong>Telegram</strong> uygulamasını açın.</li>
+                <li>Arama çubuğuna <code>@BotFather</code> yazın ve yanında mavi doğrulama tiki olan resmi kanala giriş yapıp <strong>Başlat (Start)</strong> butonuna basın.</li>
+                <li>Mesaj yazma yerine <code>/newbot</code> komutunu yazıp gönderin.</li>
+                <li>BotFather sizden botunuz için görünür bir isim isteyecektir. İstediğiniz herhangi bir ismi yazın (Örn: <code>Evim Guvenlik Botu</code>).</li>
+                <li>Daha sonra botunuz için benzersiz bir kullanıcı adı (username) isteyecektir. Bu kullanıcı adının sonu mutlaka <strong>_bot</strong> veya <strong>Bot</strong> ile bitmelidir (Örn: <code>ali_mert_kamera_bot</code>).</li>
+                <li>Kullanıcı adını kabul ettiğinde size kırmızı/kalın yazılmış uzun bir kod verecektir. Bu kod sizin <strong>Telegram Bot Token</strong> anahtarınızdır (Örn: <code>684351984:AAHfg367jGk_...</code>). Bu kodu seçip kopyalayın.</li>
+            </ol>
+        </div>
+
+        <div class="step-block">
+            <div class="step-title">Adım 2: Telegram Chat ID Bulma (Alıcı Tanımlama)</div>
+            <p>Botun, bildirimleri kime göndereceğini bilmesi gerekir. Bunun için kişisel ID numaranızı almalısınız:</p>
+            <ol>
+                <li>Adım 1'de oluşturduğunuz yeni bota ait sohbet linkine tıklayın (BotFather size <code>t.me/kullanici_adiniz_bot</code> şeklinde bir link vermiş olacaktır).</li>
+                <li>Botun sohbet ekranına girdikten sonra ekranın altındaki <strong>Başlat (Start)</strong> butonuna tıklayın. <em>(Önemli: Bota en az bir kez başlat demezseniz, bot size güvenlik uyarısı gönderemez.)</em></li>
+                <li>Telegram arama çubuğuna gidip <code>@userinfobot</code> botunu aratın ve başlatın.</li>
+                <li>Bu bot size anında profil bilgilerinizi gönderecektir. Buradaki <code>Id:</code> yazan rakamları (Örn: <code>987654321</code>) kopyalayın. Bu sizin <strong>Telegram Chat ID</strong> değerinizdir.</li>
+            </ol>
+        </div>
+
+        <div class="step-block">
+            <div class="step-title">Adım 3: Ayarlar.exe Üzerinden Yapılandırma</div>
+            <p>Kopyaladığınız bilgileri programa entegre etme adımı:</p>
+            <ol>
+                <li>Program klasörünüzde bulunan <code>Ayarlar.exe</code> dosyasını (veya kurulum sonrası masaüstünde oluşan kısayolu) çift tıklayarak açın.</li>
+                <li>Açılan panelde <strong>Telegram Bot Token</strong> alanına Adım 1'de aldığınız uzun kodu yapıştırın.</li>
+                <li><strong>Telegram Chat ID</strong> alanına Adım 2'de aldığınız sayısal ID'yi yapıştırın.</li>
+                <li>Eğer bilgisayarınıza bağlı tek bir kamera (örneğin dahili laptop kamerası) varsa <strong>Kamera İndeksi</strong> değerini <code>0</code> olarak bırakın. Harici USB kamera kullanacaksanız bunu sırayla <code>1</code> veya <code>2</code> yapabilirsiniz.</li>
+                <li>Gerekirse diğer çalışma parametrelerini (çalışma saatleri vb.) düzenleyin.</li>
+                <li>Panelin altındaki <strong>"Ayarları Kaydet"</strong> butonuna basın. Ayarlarınız kaydedilecektir.</li>
+            </ol>
+        </div>
+
+        <div class="step-block">
+            <div class="step-title">Adım 4: Sistemi Başlatma ve Canlı Test</div>
+            <p>Sistemin çalıştığından emin olma adımı:</p>
+            <ol>
+                <li>Yine ayar panelinde sağ tarafta bulunan yeşil renkli <strong>"Kamerayı Başlat"</strong> butonuna tıklayın.</li>
+                <li>Panelin en altındaki durum yazısının <strong>"Durum: Çalışıyor"</strong> olarak güncellendiğini görün.</li>
+                <li>Telegram uygulamasında kendi oluşturduğunuz botun sohbet penceresini açın.</li>
+                <li>Bota mesaj olarak <code>/resim</code> yazıp gönderin.</li>
+                <li>Sistem o anda kameradan aldığı görüntüyü yeşil renkli bir tarih-saat damgasıyla birlikte size mesaj olarak gönderirse kurulum başarıyla tamamlanmış demektir.</li>
+            </ol>
+        </div>
+
+        <div class="step-block">
+            <div class="step-title">Adım 5: Arka Planda Sessiz Çalışma ve Otomatik Başlatma</div>
+            <p>Kullanım kolaylığı sağlamak için başlangıç ayarı:</p>
+            <ol>
+                <li>Sistemin bilgisayarınız her açıldığında ekranınıza herhangi bir siyah komut satırı (CMD) penceresi açmadan, gizlice arka planda çalışmasını istiyorsanız ayar panelindeki <strong>"Bilgisayar Açıldığında Otomatik Başlat"</strong> seçeneğini aktif konuma getirin.</li>
+                <li>Bu ayar açıkken, bilgisayarınızı başlattığınızda sistem arka planda sessizce çalışmaya başlayacaktır.</li>
+            </ol>
+        </div>
+
+        <h2>3. Kontrol Paneli Parametrelerinin Detayları</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parametre Adı</th>
+                    <th>Ayrıntılı Görevi</th>
+                    <th>Önerilen / Varsayılan Değer</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Telegram Bot Token</strong></td>
+                    <td>Telegram API üzerinden bot kontrol yetkisini sağlar. Boş bırakılamaz.</td>
+                    <td>Adım 1'deki kod</td>
+                </tr>
+                <tr>
+                    <td><strong>Telegram Chat ID</strong></td>
+                    <td>Görüntülü uyarıların gönderileceği alıcı numarası. Boş bırakılamaz.</td>
+                    <td>Adım 2'deki sayı</td>
+                </tr>
+                <tr>
+                    <td><strong>Kamera İndeksi</strong></td>
+                    <td>Sistemin hangi kamerayı dinleyeceğini belirtir. Bilgisayara yeni bir kamera takıp çıkardığınızda değişebilir.</td>
+                    <td><code>0</code> (Dahili Kamera)</td>
+                </tr>
+                <tr>
+                    <td><strong>Uyarı Bekleme Süresi</strong></td>
+                    <td>Sistem bir insan algılayıp fotoğraf gönderdiğinde, arka arkaya yüzlerce fotoğraf atıp spam yapmasını engeller. Bu süre bitene kadar yeni uyarı gönderilmez.</td>
+                    <td><code>60</code> saniye</td>
+                </tr>
+                <tr>
+                    <td><strong>İşleme FPS Değeri</strong></td>
+                    <td>Saniyede kaç kare analiz edileceğini belirler. Değer yükseldikçe (örn. 5.0) sistem daha hızlı tepki verir ama işlemci kullanımı artar.</td>
+                    <td><code>1.0</code> (İdeal tasarruf modu)</td>
+                </tr>
+                <tr>
+                    <td><strong>Aktif Çalışma Saatleri</strong></td>
+                    <td>Sistemin sadece belirlediğiniz saatler arasında aktif olarak hareket analizi yapmasını sağlar. Örneğin iş yerinizi korumak için <code>18</code> ile <code>8</code> arası ayarlayabilirsiniz.</td>
+                    <td><code>0</code> - <code>24</code> (Tüm gün koruma)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>4. Sıkça Karşılaşılan Sorunlar ve Çözümleri (SSS)</h2>
+        
+        <h3>Kamerayı Başlatıyorum ancak Durum tekrar "Durduruldu" oluyor?</h3>
+        <p>Bunun temel nedenleri şunlardır:</p>
+        <ul>
+            <li><strong>Kamera İzinleri:</strong> Windows Ayarları -> Gizlilik -> Kamera bölümünde "Uygulamaların kameranıza erişmesine izin verin" seçeneği kapalı olabilir.</li>
+            <li><strong>Hatalı Kamera Numarası:</strong> Bilgisayarınıza takılı kameranın indeksi 0 olmayabilir. Ayar panelinden Kamera İndeksi değerini <code>1</code>, <code>2</code> veya <code>3</code> yapıp tekrar kaydetmeyi deneyin.</li>
+            <li><strong>Ulaşım Hatası:</strong> İnternet bağlantınız kopmuş veya Telegram sunucularına erişim engellenmiş olabilir.</li>
+            <li>Klasörde yer alan <code>app.log</code> belgesini Notepad ile açarak en alttaki hata detayını okuyabilirsiniz.</li>
+        </ul>
+
+        <h3>Telegram'dan /resim yazıyorum ama cevap gelmiyor?</h3>
+        <p>Bot sohbetinizi açıp <strong>Başlat (Start)</strong> butonuna bastığınızdan emin olun. Ayrıca <code>Ayarlar.exe</code> panelinden Token bilgisinin eksiksiz girildiğini (başında veya sonunda boşluk kalmadığını) kontrol edin.</p>
+
+        <div class="alert">
+            <strong>Komut Desteği:</strong> Sistem koruma saatlerinin dışında (uyku saatinde) olsa bile <code>/resim</code> yazdığınızda size o anki canlı görüntüyü göndermeye devam eder.
+        </div>
+
+        <div class="alert danger">
+            <strong>Sistemden Tamamen Temizleme:</strong> Uygulamayı bilgisayarınızdan tüm servisleriyle birlikte kaldırmak için <code>Ayarlar.exe</code> programını açın ve alt kısımdaki kırmızı renkli <strong>"Uygulamayı Bilgisayardan Kaldır"</strong> butonuna tıklayın. Bu işlem otomatik başlangıç kayıtlarını ve sistem dosyalarını temizler.
+        </div>
+
+        <footer>
+            <p>© 2026 Akıllı Güvenlik Sistemi. Tüm Hakları Saklıdır.</p>
+        </footer>
+    </div>
+</body>
+</html>

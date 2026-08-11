@@ -1,0 +1,8 @@
+opencv-python<5.0
+requests
+python-dotenv
+psutil
+speedtest-cli
+sounddevice
+soundfile
+customtkinter
